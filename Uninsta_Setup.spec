@@ -7,7 +7,9 @@ a = Analysis(
     datas=[
         ('dist\\Uninsta.exe', '.'),
         ('icon.ico', '.'),
+        ('assets\\logo_24.png', 'assets'),
         ('assets\\logo_40.png', 'assets'),
+        ('assets\\logo_64.png', 'assets'),
     ],
     hiddenimports=[],
     hookspath=[],
