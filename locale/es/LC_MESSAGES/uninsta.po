@@ -1,0 +1,90 @@
+# Spanish translations for CleanPRO package.
+# Copyright (C) 2023 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the CleanPRO package.
+# Translator <translator@example.com>, 2023.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: CleanPRO 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-11-15 12:00+0000\n"
+"PO-Revision-Date: 2023-11-15 12:30+0000\n"
+"Last-Translator: Translator <translator@example.com>\n"
+"Language-Team: Spanish <es@li.org>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/ui/main_window.py:45
+msgid "CleanPRO - Program Uninstaller"
+msgstr "CleanPRO - Desinstalador de Programas"
+
+#: src/ui/main_window.py:78
+msgid "Search applications..."
+msgstr "Buscar aplicaciones..."
+
+#: src/ui/main_window.py:120
+msgid "About"
+msgstr "Acerca de"
+
+#: src/ui/main_window.py:125
+msgid "Refresh List"
+msgstr "Actualizar Lista"
+
+#: src/ui/main_window.py:130
+msgid "Remove Program"
+msgstr "Eliminar Programa"
+
+#: src/ui/main_window.py:150
+msgid "Loading applications..."
+msgstr "Cargando aplicaciones..."
+
+#: src/ui/main_window.py:165
+msgid "Failed to load applications"
+msgstr "Error al cargar aplicaciones"
+
+#: src/ui/main_window.py:170
+msgid "Applications loaded successfully"
+msgstr "Aplicaciones cargadas con éxito"
+
+#: src/ui/main_window.py:190
+msgid "No applications match your search"
+msgstr "Ninguna aplicación coincide con tu búsqueda"
+
+#: src/ui/main_window.py:210
+msgid "Uninstalling {}"
+msgstr "Desinstalando {}"
+
+#: src/ui/main_window.py:225
+msgid "Uninstallation completed"
+msgstr "Desinstalación completada"
+
+#: src/ui/main_window.py:228
+msgid "Uninstallation failed"
+msgstr "La desinstalación falló"
+
+#: src/ui/about_dialog.py:25
+msgid "About CleanPRO"
+msgstr "Acerca de CleanPRO"
+
+#: src/ui/about_dialog.py:45
+msgid "Version: {}"
+msgstr "Versión: {}"
+
+#: src/ui/about_dialog.py:50
+msgid "Build Date: {}"
+msgstr "Fecha de compilación: {}"
+
+#: src/ui/about_dialog.py:55
+msgid "Developer: John Doe"
+msgstr "Desarrollador: John Doe"
+
+#: src/ui/about_dialog.py:65
+msgid "GitHub: "
+msgstr "GitHub: "
+
+#: src/ui/about_dialog.py:80
+msgid "Close"
+msgstr "Cerrar"

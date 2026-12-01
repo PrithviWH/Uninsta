@@ -1,0 +1,90 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the CleanPRO package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: CleanPRO 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-11-15 12:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/ui/main_window.py:45
+msgid "CleanPRO - Program Uninstaller"
+msgstr ""
+
+#: src/ui/main_window.py:78
+msgid "Search applications..."
+msgstr ""
+
+#: src/ui/main_window.py:120
+msgid "About"
+msgstr ""
+
+#: src/ui/main_window.py:125
+msgid "Refresh List"
+msgstr ""
+
+#: src/ui/main_window.py:130
+msgid "Remove Program"
+msgstr ""
+
+#: src/ui/main_window.py:150
+msgid "Loading applications..."
+msgstr ""
+
+#: src/ui/main_window.py:165
+msgid "Failed to load applications"
+msgstr ""
+
+#: src/ui/main_window.py:170
+msgid "Applications loaded successfully"
+msgstr ""
+
+#: src/ui/main_window.py:190
+msgid "No applications match your search"
+msgstr ""
+
+#: src/ui/main_window.py:210
+msgid "Uninstalling {}"
+msgstr ""
+
+#: src/ui/main_window.py:225
+msgid "Uninstallation completed"
+msgstr ""
+
+#: src/ui/main_window.py:228
+msgid "Uninstallation failed"
+msgstr ""
+
+#: src/ui/about_dialog.py:25
+msgid "About CleanPRO"
+msgstr ""
+
+#: src/ui/about_dialog.py:45
+msgid "Version: {}"
+msgstr ""
+
+#: src/ui/about_dialog.py:50
+msgid "Build Date: {}"
+msgstr ""
+
+#: src/ui/about_dialog.py:55
+msgid "Developer: John Doe"
+msgstr ""
+
+#: src/ui/about_dialog.py:65
+msgid "GitHub: "
+msgstr ""
+
+#: src/ui/about_dialog.py:80
+msgid "Close"
+msgstr ""
