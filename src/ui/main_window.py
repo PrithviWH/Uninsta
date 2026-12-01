@@ -41,6 +41,7 @@ from ..core.leftovers import delete_leftover_traces, find_leftover_traces
 from ..core.registry import format_size, get_installed_apps_detailed, remove_registry_entry
 from ..core.store_apps import get_microsoft_store_apps
 from ..core.uninstaller import UninstallManager
+from ..utils.paths import get_resource_dir
 from ..utils.version import get_version
 
 
@@ -134,6 +135,13 @@ class MainWindow:
         configure_dark_treeview_style(self.font_family, self.font_size)
         self.default_icon = tk.PhotoImage(data=make_default_icon_png(16))
         self.default_large_icon = tk.PhotoImage(data=make_default_icon_png(32))
+        self.brand_logo_24 = None
+        logo_24_path = get_resource_dir() / "assets" / "logo_24.png"
+        if logo_24_path.exists():
+            try:
+                self.brand_logo_24 = tk.PhotoImage(file=str(logo_24_path))
+            except tk.TclError:
+                self.brand_logo_24 = None
 
     def _build_shell(self):
         # Main horizontal split: Left Sidebar + Right Content
@@ -162,13 +170,16 @@ class MainWindow:
         brand = tk.Frame(sidebar, bg=SIDEBAR_BG, padx=16, pady=18)
         brand.pack(fill=tk.X)
 
-        tk.Label(
-            brand,
-            text="❖",
-            font=(self.font_family, 18),
-            bg=SIDEBAR_BG,
-            fg=ACCENT_BLUE_LIGHT,
-        ).pack(side=tk.LEFT, padx=(0, 10))
+        if self.brand_logo_24:
+            tk.Label(brand, image=self.brand_logo_24, bg=SIDEBAR_BG).pack(side=tk.LEFT, padx=(0, 10))
+        else:
+            tk.Label(
+                brand,
+                text="❖",
+                font=(self.font_family, 18),
+                bg=SIDEBAR_BG,
+                fg=ACCENT_BLUE_LIGHT,
+            ).pack(side=tk.LEFT, padx=(0, 10))
 
         brand_text = tk.Frame(brand, bg=SIDEBAR_BG)
         brand_text.pack(side=tk.LEFT)
@@ -293,13 +304,16 @@ class MainWindow:
         left = tk.Frame(header, bg=PRIMARY_DARK)
         left.pack(side=tk.LEFT)
 
-        tk.Label(
-            left,
-            text="❖",
-            font=(self.font_family, 17),
-            bg=PRIMARY_DARK,
-            fg=ACCENT_BLUE_LIGHT,
-        ).pack(side=tk.LEFT, padx=(0, 10))
+        if self.brand_logo_24:
+            tk.Label(left, image=self.brand_logo_24, bg=PRIMARY_DARK).pack(side=tk.LEFT, padx=(0, 10))
+        else:
+            tk.Label(
+                left,
+                text="❖",
+                font=(self.font_family, 17),
+                bg=PRIMARY_DARK,
+                fg=ACCENT_BLUE_LIGHT,
+            ).pack(side=tk.LEFT, padx=(0, 10))
 
         titles = tk.Frame(left, bg=PRIMARY_DARK)
         titles.pack(side=tk.LEFT)

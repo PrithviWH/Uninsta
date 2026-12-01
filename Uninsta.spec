@@ -7,6 +7,8 @@ a = Analysis(
     binaries=[],
     datas=[
         ('icon.ico', '.'),
+        ('logo.png', '.'),
+        ('assets', 'assets'),
         ('config.ini', '.'),
         ('locale', 'locale'),  # Include localization files
     ],

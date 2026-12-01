@@ -1,6 +1,8 @@
 <div align="center">
 
-# ❖ Uninsta
+<img src="logo.png" width="80" alt="Uninsta Logo" />
+
+# Uninsta
 
 **A modern, lightweight Windows Program Uninstaller & Leftover Trace Cleaner**
 

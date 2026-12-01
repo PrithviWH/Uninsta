@@ -2,6 +2,7 @@
 import tkinter as tk
 import webbrowser
 
+from ..utils.paths import get_resource_dir
 from ..utils.version import get_build_date, get_version
 from .components import (
     ACCENT_BLUE,
@@ -68,13 +69,24 @@ class AboutDialog:
         )
         hero.pack(fill=tk.X, pady=(0, 12))
 
-        tk.Label(
-            hero,
-            text="❖",
-            font=(self.font_family, 24),
-            bg=CARD_BG,
-            fg=ACCENT_BLUE_LIGHT,
-        ).pack(side=tk.LEFT, padx=(0, 14))
+        self._logo_img = None
+        logo_40_path = get_resource_dir() / "assets" / "logo_40.png"
+        if logo_40_path.exists():
+            try:
+                self._logo_img = tk.PhotoImage(file=str(logo_40_path))
+            except tk.TclError:
+                self._logo_img = None
+
+        if self._logo_img:
+            tk.Label(hero, image=self._logo_img, bg=CARD_BG).pack(side=tk.LEFT, padx=(0, 14))
+        else:
+            tk.Label(
+                hero,
+                text="❖",
+                font=(self.font_family, 24),
+                bg=CARD_BG,
+                fg=ACCENT_BLUE_LIGHT,
+            ).pack(side=tk.LEFT, padx=(0, 14))
 
         title_col = tk.Frame(hero, bg=CARD_BG)
         title_col.pack(side=tk.LEFT, fill=tk.X, expand=True)
