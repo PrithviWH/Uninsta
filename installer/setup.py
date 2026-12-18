@@ -36,6 +36,7 @@ SUCCESS = "#10B981"
 SUCCESS_BG = "#0F2E26"
 
 APP_NAME = "Uninsta"
+APP_DISPLAY_NAME = "Uninsta - Program Uninstaller"
 APP_VERSION = "1.0.0"
 PUBLISHER = "PrithviWH"
 UNINSTALL_REG_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Uninsta"
@@ -83,7 +84,7 @@ def _register_in_windows(install_dir: Path, exe_path: Path, icon_path: Path, uni
     size_kb = max(1, exe_path.stat().st_size // 1024)
     install_date = datetime.now().strftime("%Y%m%d")
     with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, UNINSTALL_REG_KEY, 0, winreg.KEY_WRITE) as key:
-        winreg.SetValueEx(key, "DisplayName", 0, winreg.REG_SZ, APP_NAME)
+        winreg.SetValueEx(key, "DisplayName", 0, winreg.REG_SZ, APP_DISPLAY_NAME)
         winreg.SetValueEx(key, "DisplayVersion", 0, winreg.REG_SZ, APP_VERSION)
         winreg.SetValueEx(key, "Publisher", 0, winreg.REG_SZ, PUBLISHER)
         winreg.SetValueEx(key, "DisplayIcon", 0, winreg.REG_SZ, f"{icon_path},0")
@@ -91,6 +92,7 @@ def _register_in_windows(install_dir: Path, exe_path: Path, icon_path: Path, uni
         winreg.SetValueEx(key, "InstallDate", 0, winreg.REG_SZ, install_date)
         winreg.SetValueEx(key, "EstimatedSize", 0, winreg.REG_DWORD, size_kb)
         winreg.SetValueEx(key, "UninstallString", 0, winreg.REG_SZ, f'cmd.exe /c "{uninstall_script}"')
+        winreg.SetValueEx(key, "QuietUninstallString", 0, winreg.REG_SZ, f'cmd.exe /c "{uninstall_script}"')
         winreg.SetValueEx(key, "NoModify", 0, winreg.REG_DWORD, 1)
         winreg.SetValueEx(key, "NoRepair", 0, winreg.REG_DWORD, 1)
 
@@ -112,6 +114,56 @@ def _write_uninstaller_script(install_dir: Path) -> Path:
     )
     script_path.write_text(script_content, encoding="utf-8")
     return script_path
+
+
+def _perform_install(
+    res_dir: Path,
+    install_dir: Path,
+    create_desktop_shortcut: bool = True,
+    create_startmenu_shortcut: bool = True,
+    register_windows: bool = True,
+    progress_cb=None,
+) -> Path:
+    """Install Uninsta into install_dir, optionally creating shortcuts and registry entries."""
+    def report(pct: int, msg: str):
+        if progress_cb:
+            progress_cb(pct, msg)
+
+    report(15, "Verifying installation package...")
+    src_exe = res_dir / f"{APP_NAME}.exe"
+    src_ico = res_dir / "icon.ico"
+    if not src_exe.exists():
+        raise FileNotFoundError(f"Bundled {APP_NAME}.exe not found")
+
+    install_dir.mkdir(parents=True, exist_ok=True)
+
+    report(40, "Copying Uninsta.exe...")
+    dst_exe = install_dir / f"{APP_NAME}.exe"
+    shutil.copy2(src_exe, dst_exe)
+
+    dst_ico = install_dir / "icon.ico"
+    if src_ico.exists():
+        shutil.copy2(src_ico, dst_ico)
+
+    uninstall_script = _write_uninstaller_script(install_dir)
+
+    report(65, "Creating shortcuts...")
+    if create_desktop_shortcut:
+        _create_shortcut(Path.home() / "Desktop" / f"{APP_NAME}.lnk", dst_exe, dst_ico, APP_DISPLAY_NAME)
+
+    if create_startmenu_shortcut:
+        start_dir = (
+            Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming"))
+            / "Microsoft" / "Windows" / "Start Menu" / "Programs" / APP_NAME
+        )
+        _create_shortcut(start_dir / f"{APP_NAME}.lnk", dst_exe, dst_ico, APP_DISPLAY_NAME)
+
+    report(85, "Registering in Windows Installed Apps...")
+    if register_windows:
+        _register_in_windows(install_dir, dst_exe, dst_ico, uninstall_script)
+
+    report(100, "Finalizing installation...")
+    return dst_exe
 
 
 def _hex_lerp(c1: str, c2: str, t: float) -> str:
@@ -304,7 +356,7 @@ class SetupWizard:
 
     def __init__(self, root: tk.Tk):
         self.root = root
-        self.root.title(f"{APP_NAME} Setup")
+        self.root.title(f"{APP_DISPLAY_NAME} Setup")
         self.root.geometry("680x500")
         self.root.minsize(600, 460)
         self.root.resizable(True, True)
@@ -610,41 +662,15 @@ class SetupWizard:
 
     def _run_install(self):
         try:
-            self._report_progress(15, "Verifying installation package...")
-            src_exe = self.res_dir / f"{APP_NAME}.exe"
-            src_ico = self.res_dir / "icon.ico"
-            if not src_exe.exists():
-                raise FileNotFoundError(f"Bundled {APP_NAME}.exe not found")
-
             install_dir = Path(self.install_dir_var.get().strip())
-            install_dir.mkdir(parents=True, exist_ok=True)
-
-            self._report_progress(40, "Copying Uninsta.exe...")
-            dst_exe = install_dir / f"{APP_NAME}.exe"
-            shutil.copy2(src_exe, dst_exe)
-
-            dst_ico = install_dir / "icon.ico"
-            if src_ico.exists():
-                shutil.copy2(src_ico, dst_ico)
-
-            uninstall_script = _write_uninstaller_script(install_dir)
-
-            self._report_progress(65, "Creating shortcuts...")
-            if self.desktop_var.get():
-                _create_shortcut(Path.home() / "Desktop" / f"{APP_NAME}.lnk", dst_exe, dst_ico, f"{APP_NAME} Program Uninstaller")
-
-            if self.startmenu_var.get():
-                start_dir = (
-                    Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming"))
-                    / "Microsoft" / "Windows" / "Start Menu" / "Programs" / APP_NAME
-                )
-                _create_shortcut(start_dir / f"{APP_NAME}.lnk", dst_exe, dst_ico, f"{APP_NAME} Program Uninstaller")
-
-            self._report_progress(85, "Registering in Windows Installed Apps...")
-            if self.register_var.get():
-                _register_in_windows(install_dir, dst_exe, dst_ico, uninstall_script)
-
-            self._report_progress(100, "Finalizing installation...")
+            dst_exe = _perform_install(
+                res_dir=self.res_dir,
+                install_dir=install_dir,
+                create_desktop_shortcut=self.desktop_var.get(),
+                create_startmenu_shortcut=self.startmenu_var.get(),
+                register_windows=self.register_var.get(),
+                progress_cb=self._report_progress,
+            )
             self.installed_exe_path = dst_exe
             self._installing = False
             self.root.after(450, lambda: self._show_step(4))
@@ -708,7 +734,41 @@ class SetupWizard:
             self.root.destroy()
 
 
+def _parse_cli_args(argv: list[str]) -> tuple[bool, Path]:
+    """Parse silent-install flags and optional target directory from CLI arguments."""
+    silent = False
+    install_dir = _default_install_dir()
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        lower = arg.lower()
+        if lower in {"/s", "/silent", "/verysilent", "--silent", "-s", "--quiet", "/q"}:
+            silent = True
+        elif lower.startswith("--dir="):
+            install_dir = Path(arg.split("=", 1)[1].strip('"'))
+        elif lower == "--dir" and i + 1 < len(argv):
+            i += 1
+            install_dir = Path(argv[i].strip('"'))
+        i += 1
+    return silent, install_dir
+
+
 def main():
+    silent, install_dir = _parse_cli_args(sys.argv[1:])
+    if silent:
+        try:
+            _perform_install(
+                res_dir=_resource_dir(),
+                install_dir=install_dir,
+                create_desktop_shortcut=False,
+                create_startmenu_shortcut=True,
+                register_windows=True,
+            )
+            sys.exit(0)
+        except Exception as e:
+            sys.stderr.write(f"Silent installation failed: {e}\n")
+            sys.exit(1)
+
     try:
         from ctypes import windll
         windll.shcore.SetProcessDpiAwareness(1)

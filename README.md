@@ -2,7 +2,7 @@
 
 <img src="logo.png" width="80" alt="Uninsta Logo" />
 
-# Uninsta
+# Uninsta - Program Uninstaller
 
 **A modern, lightweight Windows Program Uninstaller & Leftover Trace Cleaner**
 
